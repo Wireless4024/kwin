@@ -86,7 +86,14 @@ validpgpkeys=('E0A3EB202F8E57528E13E72FD7574483BB57B18D'  # Jonathan Esk-Riddell
               'D07BD8662C56CB291B316EB2F5675605C74E02CF'  # David Edmundson <davidedmundson@kde.org>
               '90A968ACA84537CC27B99EAF2C8DF587A6D4AAC1'  # Nicolas Fella <nicolas.fella@kde.org>
               '1FA881591C26B276D7A5518EEAAF29B42A678C20') # Marco Martin <notmart@gmail.com>
+prepare() {
+    cd kwin-$pkgver
+    echo ">>> Applying MR 7980 patch for frame pacing fixes..."
+    patch -Np1 -i "${srcdir}/01-retick.patch"
 
+    echo ">>> Applying additional patches..."
+    patch -Np1 -i "${srcdir}/02-1ms.patch"
+}
 build() {
   cmake -B build  -S $pkgname-$pkgver \
     -DCMAKE_INSTALL_LIBEXECDIR=lib \

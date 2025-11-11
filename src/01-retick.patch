@@ -1,0 +1,36 @@
+From ad1eb9b215043fafb017a1a3a51790739930d6e0 Mon Sep 17 00:00:00 2001
+From: Blazer Silving <breakingspell@gmail.com>
+Date: Tue, 5 Aug 2025 13:07:36 -0500
+Subject: [PATCH] effect/offscreenquickview: update scene graph timers when
+ window refreshed
+
+uses private qabstractanimation
+
+Credit: https://bugs.kde.org/show_bug.cgi?id=485927#c51
+---
+ src/effect/offscreenquickview.cpp | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/effect/offscreenquickview.cpp b/src/effect/offscreenquickview.cpp
+index 58984e63ea8..7fd6de974ff 100644
+--- a/src/effect/offscreenquickview.cpp
++++ b/src/effect/offscreenquickview.cpp
+@@ -30,6 +30,7 @@
+ #include <QQuickOpenGLUtils>
+ #include <QQuickRenderTarget>
+ #include <QTimer>
++#include <private/qabstractanimation_p.h> // for QUnifiedTimer
+ #include <private/qeventpoint_p.h> // for QMutableEventPoint
+
+ namespace KWin
+@@ -218,6 +219,8 @@ void OffscreenQuickView::update()
+         return;
+     }
+
++    QUnifiedTimer::instance()->updateAnimationTimers();
++
+     bool usingGl = d->m_glcontext != nullptr;
+     EglContext *previousContext = EglContext::currentContext();
+
+--
+GitLab
